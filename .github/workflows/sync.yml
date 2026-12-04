@@ -5,6 +5,14 @@ on:
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: '跳过体检强制替换'
+        type: boolean
+        default: false
+concurrency:
+  group: sync
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -13,18 +21,45 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: fetch m3u
+
+      - name: 拉取上游候选
         run: |
-          curl -fsSL --retry 3 "https://raw.githubusercontent.com/zilong7728/Collect-IPTV/main/best_sorted.m3u" -o best_sorted.m3u
-          wc -c best_sorted.m3u
-          head -5 best_sorted.m3u
-      - name: ensure config.json
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/zilong7728/Collect-IPTV/main/best_sorted.m3u" -o /tmp/candidate.m3u
+          wc -c /tmp/candidate.m3u
+          grep -c '#EXTINF' /tmp/candidate.m3u || true
+
+      - name: 体检（与现有源同口径抽样对比）
+        id: check
         run: |
+          set +e
+          python3 tools/check_m3u.py /tmp/candidate.m3u best_sorted.m3u last_check.json
+          rc=$?
+          echo "check_rc=$rc"
+          if [ "${{ inputs.force }}" = "true" ]; then
+            echo "decision=accept" > decision.txt
+            echo "强制替换（workflow_dispatch force）"
+          elif [ $rc -eq 0 ]; then
+            echo "decision=accept" > decision.txt
+          else
+            echo "decision=reject" > decision.txt
+          fi
+          cat last_check.json
+
+      - name: 合格才替换
+        run: |
+          if grep -q 'decision=accept' decision.txt; then
+            cp /tmp/candidate.m3u best_sorted.m3u
+            echo "replaced"
+          else
+            echo "rejected: 保留现有 best_sorted.m3u"
+          fi
           if [ ! -s config.json ]; then curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/EwCvwehPkf" -o config.json; fi
-          wc -c config.json
-      - name: commit
+          wc -c best_sorted.m3u config.json
+
+      - name: 提交
         run: |
           git config user.name "mirror-bot"
           git config user.email "mirror-bot@users.noreply.github.com"
           git add best_sorted.m3u config.json
-          if git diff --staged --quiet; then echo no-change; else git commit -m "sync m3u/config"; git push; fi
+          if grep -q 'decision=reject' decision.txt; then git add last_check.json; fi
+          if git diff --staged --quiet; then echo no-change; else git commit -m "sync $(date -u +%Y-%m-%d\ %H:%M); $(grep -o 'decision=[a-z]*' decision.txt)"; git push; fi
