@@ -1,0 +1,30 @@
+name: sync
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch m3u
+        run: |
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/zilong7728/Collect-IPTV/main/best_sorted.m3u" -o best_sorted.m3u
+          wc -c best_sorted.m3u
+          head -5 best_sorted.m3u
+      - name: ensure config.json
+        run: |
+          if [ ! -s config.json ]; then curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/EwCvwehPkf" -o config.json; fi
+          wc -c config.json
+      - name: commit
+        run: |
+          git config user.name "mirror-bot"
+          git config user.email "mirror-bot@users.noreply.github.com"
+          git add best_sorted.m3u config.json
+          if git diff --staged --quiet; then echo no-change; else git commit -m "sync m3u/config"; git push; fi
