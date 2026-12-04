@@ -1,0 +1,13 @@
+{
+  "checked_at": "2026-12-04 20:33:07 UTC",
+  "upstream_channels": 544,
+  "current_channels": 544,
+  "sampled": 20,
+  "upstream_ok": 18,
+  "current_ok": 18,
+  "upstream_ratio": 0.9,
+  "current_ratio": 0.9,
+  "unique_ratio": 0.941,
+  "decision": "accept",
+  "reason": "全部检查通过"
+}
