@@ -22,7 +22,8 @@ jobs:
       - name: Download and unpack
         run: |
           set -e
-          curl -fL --retry 2 -o /tmp/boxassets.zip "https://aka.doubaocdn.com/s/QycsJNtdIj"
+          curl -fL --retry 3 --retry-delay 2 -o /tmp/boxassets.zip "https://aka.doubaocdn.com/s/amnFTP9GoC"
+          ls -l /tmp/boxassets.zip
           unzip -o /tmp/boxassets.zip -d .
           ls -l fan.jar
           du -sh assets
