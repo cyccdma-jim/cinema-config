@@ -6,6 +6,6 @@
   "versionCode": 607,
   "versionName": "6.4.3",
   "downloadUrl": "https://github.com/cyccdma-jim/cinema-config/releases",
-  "notice": "大吉影视 6.4.3：点播 109 站点、直播 544 台全部内置，野草��络也不空转。",
+  "notice": "大吉影视 6.4.3：点播 109 站点、直播 544 台全部内置，断网也不空转。",
   "revokedDevices": []
 }
