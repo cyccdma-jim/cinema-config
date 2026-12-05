@@ -1,0 +1,38 @@
+name: box-assets
+
+on:
+  push:
+    paths:
+      - '.github/workflows/boxassets.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: box-assets
+  cancel-in-progress: false
+
+jobs:
+  unpack:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download and unpack
+        run: |
+          set -e
+          curl -fL --retry 2 -o /tmp/boxassets.zip "https://aka.doubaocdn.com/s/QycsJNtdIj"
+          unzip -o /tmp/boxassets.zip -d .
+          ls -l fan.jar
+          du -sh assets
+
+      - name: Commit
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "chore: sync box assets (assets/js, assets/lib, assets/json, fan.jar)"
+          git push
