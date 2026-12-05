@@ -56,9 +56,14 @@ jobs:
           if [ ! -s config.json ]; then curl -fsSL --retry 3 "https://aka.doubaocdn.com/s/EwCvwehPkf" -o config.json; fi
           wc -c best_sorted.m3u config.json
 
+      - name: 生成盒子端配置
+        run: |
+          python3 tools/gen_box_config.py
+          wc -c box_config.json
+
       - name: 提交
         run: |
           git config user.name "mirror-bot"
           git config user.email "mirror-bot@users.noreply.github.com"
-          git add best_sorted.m3u config.json last_check.json
+          git add best_sorted.m3u config.json box_config.json last_check.json
           if git diff --staged --quiet; then echo no-change; else git commit -m "sync $(date -u +%Y-%m-%d\ %H:%M); $(grep -o 'decision=[a-z]*' decision.txt)"; git push; fi
