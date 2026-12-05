@@ -1,19 +1,17 @@
 {
-  "checked_at": "2026-12-05 05:38:26 UTC",
+  "checked_at": "2026-12-05 06:58:25 UTC",
   "mode": "segment",
   "upstream_channels": 551,
   "current_channels": 551,
   "sampled": 30,
-  "upstream_ok": 27,
-  "current_ok": 26,
-  "upstream_ratio": 0.9,
-  "current_ratio": 0.867,
+  "upstream_ok": 29,
+  "current_ok": 29,
+  "upstream_ratio": 0.967,
+  "current_ratio": 0.967,
   "unique_ratio": 0.94,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://120.76.248.139/live/bfgd/4200000122.m3u8",
-    "http://120.76.248.139/live/bfgd/4200000068.m3u8",
     "http://120.76.248.139/live/bfgd/4200000149.m3u8"
   ]
 }
