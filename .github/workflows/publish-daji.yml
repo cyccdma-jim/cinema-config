@@ -13,17 +13,32 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Download APK from relay
-        run: curl -L --retry 5 --retry-delay 5 --retry-all-errors -o daji-tv-6.5.0-arm64.apk "https://zpypg-115-190-63-37.run.pinggy-free.link/daji-tv-6.5.0-arm64.apk" && ls -l daji-tv-6.5.0-arm64.apk && sha256sum daji-tv-6.5.0-arm64.apk
+      - uses: actions/checkout@v4
+
+      - name: Download APK
+        run: |
+          set -o pipefail
+          URL="https://zpypg-115-190-63-37.run.pinggy-free.link/daji-tv-6.5.0-arm64.apk"
+          { echo "start $(date -u)"; echo "URL=$URL"; curl -sS -D hdr.txt -o daji.apk --max-time 600 "$URL"; echo "curl_rc=$?"; ls -l daji.apk; head -c 200 hdr.txt; } >> diag.txt 2>&1 || true
+          echo done >> diag.txt
+
+      - name: Push diagnostics
+        if: always()
+        run: |
+          git config user.name ci; git config user.email ci@example.com
+          echo "job_status_download=${{ steps.download.outcome }}" >> diag.txt
+          git add diag.txt; git commit -m "ci: diag" || true
+          git push || true
+
       - name: Publish release
+        if: hashFiles('daji.apk') != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          { echo "--- publish $(date -u)"; gh --version; gh release view v6.5.0 || echo "no release yet"; } >> diag.txt 2>&1 || true
           if gh release view v6.5.0 >/dev/null 2>&1; then
-            gh release upload v6.5.0 daji-tv-6.5.0-arm64.apk --clobber
+            gh release upload v6.5.0 daji.apk --clobber 2>&1 | tee -a diag.txt
           else
-            gh release create v6.5.0 daji-tv-6.5.0-arm64.apk \
-              --title "大吉影视 6.5.0" \
-              --notes "大吉影视 6.5.0（versionCode 608）：内置大吉合集（109 站点）+ 大吉直播（544 台）；首装免费 30 天，分享各得 7 天，打开即强制升级、禁止降级。"
+            gh release create v6.5.0 daji.apk --title "大吉影视 6.5.0" --notes "6.5.0 (versionCode 608): 内置大吉合集 109 站点 + 大吉直播 544 台；首装免费 30 天，分享各得 7 天，强制升级、禁止降级。" 2>&1 | tee -a diag.txt
           fi
-          gh release view v6.5.0 --json assets,tagName,url
+          git add diag.txt; git commit -m "ci: publish log" || true; git push || true
