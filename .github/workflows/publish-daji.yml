@@ -1,0 +1,29 @@
+name: publish-daji-apk
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-daji.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK from relay
+        run: curl -L --retry 5 --retry-delay 5 --retry-all-errors -o daji-tv-6.5.0-arm64.apk "https://zpypg-115-190-63-37.run.pinggy-free.link/daji-tv-6.5.0-arm64.apk" && ls -l daji-tv-6.5.0-arm64.apk && sha256sum daji-tv-6.5.0-arm64.apk
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view v6.5.0 >/dev/null 2>&1; then
+            gh release upload v6.5.0 daji-tv-6.5.0-arm64.apk --clobber
+          else
+            gh release create v6.5.0 daji-tv-6.5.0-arm64.apk \
+              --title "大吉影视 6.5.0" \
+              --notes "大吉影视 6.5.0（versionCode 608）：内置大吉合集（109 站点）+ 大吉直播（544 台）；首装免费 30 天，分享各得 7 天，打开即强制升级、禁止降级。"
+          fi
+          gh release view v6.5.0 --json assets,tagName,url
