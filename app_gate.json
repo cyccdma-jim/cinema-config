@@ -1,11 +1,11 @@
 {
   "enabled": true,
-  "trialDays": 0,
+  "trialDays": 7,
   "shareDays": 3,
   "maxBonusDays": 30,
   "versionCode": 604,
   "versionName": "6.4.0",
   "downloadUrl": "https://github.com/cyccdma-jim/cinema-config/releases",
-  "notice": "测试试用期到期拦截",
+  "notice": "新增 10 个可用采集站，搜索命中更多；内置大吉直播 544 台。",
   "revokedDevices": []
 }
