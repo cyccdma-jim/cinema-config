@@ -10,3 +10,9 @@ Date: Sat, 05 Dec 2026 11:38:50 GMT
 Last-Modified: Sat, 05 Dec 2026 11:32:26 GMT
 done
 job_status_download=
+--- publish Sat Dec  5 11:39:06 UTC 2026
+gh version 2.106.0 (2026-11-25)
+https://github.com/cli/cli/releases/tag/v2.106.0
+release not found
+no release yet
+https://github.com/cyccdma-jim/cinema-config/releases/tag/v6.5.0
