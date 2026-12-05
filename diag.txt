@@ -1,0 +1,12 @@
+start Sat Dec  5 11:38:49 UTC 2026
+URL=https://zpypg-115-190-63-37.run.pinggy-free.link/daji-tv-6.5.0-arm64.apk
+curl_rc=0
+-rw-r--r-- 1 runner runner 62132073 Dec  5 11:39 daji.apk
+HTTP/1.0 200 OK
+Connection: close
+Content-Length: 62132073
+Content-Type: application/vnd.android.package-archive
+Date: Sat, 05 Dec 2026 11:38:50 GMT
+Last-Modified: Sat, 05 Dec 2026 11:32:26 GMT
+done
+job_status_download=
