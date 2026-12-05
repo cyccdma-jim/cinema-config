@@ -1,17 +1,18 @@
 {
-  "checked_at": "2026-12-05 03:35:13 UTC",
+  "checked_at": "2026-12-05 03:40:11 UTC",
   "mode": "segment",
   "upstream_channels": 544,
   "current_channels": 544,
   "sampled": 30,
-  "upstream_ok": 28,
-  "current_ok": 28,
-  "upstream_ratio": 0.933,
-  "current_ratio": 0.933,
+  "upstream_ok": 27,
+  "current_ok": 27,
+  "upstream_ratio": 0.9,
+  "current_ratio": 0.9,
   "unique_ratio": 0.941,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
+    "http://live.spccmc.com:90/live/spxwzh.m3u8",
     "https://44911.hlsplay.aodianyun.com/tv_radio_44911/tv_channel_1796.m3u8?auth_key=4830573978-0-0-92824c2c03f95906a3c49a4aa28f1709&extra_key=Yc1XsmxOKy2UBoPM4Wy5vCPsEYqnj06taCR2SRB2Xrg2w28NPilH03KdIbbM5wgSql-VBohSnoO9AOKl94q2t2DWMftz-XB-2qUX-UjXcS80StcSZahBFjrKLivXaRjiY5r2NOMKWMKFbv-S0Bz2G6iEXgCK8yGjtrFHDcPfAQEE0pvXq0Bwy34b7We8zARN&ali_ffmpeg_version=mpengine",
     "http://120.76.248.139/live/bfgd/4200000071.m3u8"
   ]
