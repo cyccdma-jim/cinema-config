@@ -7,6 +7,8 @@
   "versionName": "6.5.2",
   "downloadUrl": "https://hk.gh-proxy.com/https://github.com/cyccdma-jim/cinema-config/releases/latest/download/daji.apk",
   "notice": "大吉影视 6.5.2：境内加速下载（下方地址），备用直链 https://github.com/cyccdma-jim/cinema-config/releases/latest/download/daji.apk ；首装免费 30 天，分享各得 7 天。",
-  "deviceDays": [],
+  "deviceDays": [
+    { "id": "T9PHLT", "days": 10, "note": "华为 DUB-AL00 测试机，单机延期实测" }
+  ],
   "revokedDevices": []
 }
