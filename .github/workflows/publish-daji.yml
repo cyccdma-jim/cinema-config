@@ -13,8 +13,8 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     env:
-      TAG: v6.5.4
-      SRC: "https://p26-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/58404986c4e34d42b79f2043631fe634.apk?lk3s=8e244e95&rcl=20261207235021A4D4033E7BA752111286&rrcfp=cb23d0ed&x-expires=1797264252&x-signature=PhH11BRzarKDhTpJ8gdx%2FFkesmU%3D"
+      TAG: v6.5.7
+      SRC: "https://p6-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/f9b4fa30dd3e4c86b9c347d324d6629b.apk?lk3s=8e244e95&rcl=20261207235021A4D4033E7BA752111286&rrcfp=cb23d0ed&x-expires=1797267767&x-signature=S1zRGX0hX86byLgmms8MuQwf0L8%3D"
     steps:
       - uses: actions/checkout@v4
 
@@ -23,7 +23,7 @@ jobs:
           curl -L --retry 3 --retry-delay 5 --retry-all-errors -o daji.apk --max-time 600 "$SRC"
           ls -l daji.apk; sha256sum daji.apk
           test $(stat -c%s daji.apk) -gt 55000000
-          echo "922e120a0a4122dce702eb5de5b728fe63932aae8e3d023519d4f31efc2275b9  daji.apk" | sha256sum -c -
+          echo "c54b4aa9529f03f812b4032b1e62b20077faaeb4706543f8963ddbeee362d774  daji.apk" | sha256sum -c -
 
       - name: Publish release
         env:
@@ -33,7 +33,7 @@ jobs:
             gh release upload "$TAG" daji.apk --clobber
           else
             gh release create "$TAG" daji.apk \
-              --title "大吉影视 6.5.4" \
-              --notes "6.5.4 (versionCode 612)：新增「授权中心」——设置页显示剩余天数，可查看本机激活码（一机一码）、分享 +7 天、输入邀请码/延期码；云端 deviceDays 可按激活码单机延期。背景改为黑色拉丝纹理；/remote/info 版本号改为真实 6.5.4；扫码绑定文案改为大吉影视。永久下载地址 releases/latest/download/daji.apk 不变。"
+              --title "大吉影视 6.5.7" \
+              --notes "6.5.7 (versionCode 615)：设置页「授权与更新」入口可正常打开；授权页升级为完整面板（试用/已激活状态、剩余天数与进度、到期日、已用天数、本机激活码与复制、分享 +7 天与已获 x/60、激活码/延期码兑换、版本与检查更新、规则说明）。修复 LicenseActivity 清单类名与点击上下文，解决点击无响应。永久地址 releases/latest/download/daji.apk 不变。"
           fi
           gh release view "$TAG" --json tagName,url,assets
