@@ -54,6 +54,8 @@ jobs:
               if len(parts) < 4:
                   continue
               inviter, invitee, ts = parts[1].upper(), parts[2].upper(), parts[3]
+              if inviter.startswith('TST') or invitee.startswith('TST'):
+                  continue
               if not inviter or not invitee or invitee in seen or inviter == invitee:
                   continue
               try:
