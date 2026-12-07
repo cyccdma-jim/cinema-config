@@ -1,0 +1,82 @@
+name: collect-invites
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-invites
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Collect activation events from ntfy topic
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+
+          topic = os.environ.get('TOPIC', 'https://ntfy.sh/daji-act-92f7c1')
+          path = 'invites.json'
+
+          try:
+              data = json.load(open(path, encoding='utf-8'))
+          except Exception:
+              data = {'list': []}
+          items = data.setdefault('list', [])
+          seen = {i.get('n') for i in items if isinstance(i, dict)}
+
+          try:
+              raw = urllib.request.urlopen(topic + '/json?poll=1&since=all', timeout=60).read().decode('utf-8')
+          except Exception as e:
+              print('ntfy read failed:', e)
+              raw = ''
+
+          added = 0
+          for line in raw.splitlines():
+              line = line.strip()
+              if not line:
+                  continue
+              try:
+                  ev = json.loads(line)
+              except Exception:
+                  continue
+              msg = (ev.get('message') or '').strip()
+              if not msg.startswith('ACT|'):
+                  continue
+              parts = msg.split('|')
+              if len(parts) < 4:
+                  continue
+              inviter, invitee, ts = parts[1].upper(), parts[2].upper(), parts[3]
+              if not inviter or not invitee or invitee in seen or inviter == invitee:
+                  continue
+              try:
+                  ts = int(ts)
+              except Exception:
+                  ts = 0
+              items.append({'by': inviter, 'n': invitee, 't': ts})
+              seen.add(invitee)
+              added += 1
+
+          data['updated'] = os.environ.get('GITHUB_RUN_ID')
+          json.dump(data, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          print('added', added, 'total', len(items))
+          PY
+
+      - name: Commit if changed
+        run: |
+          git config user.name 'daji-bot'
+          git config user.email 'daji-bot@users.noreply.github.com'
+          if git diff --quiet -- invites.json; then
+            echo 'no change'
+          else
+            git add invites.json
+            git commit -m "invites: sync activation events"
+            git push
+          fi
