@@ -14,14 +14,15 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TAG: v6.5.2
-      SRC: https://bjepk-180-184-102-49.run.pinggy-free.link/daji.apk
+      SRC: https://eyskt-101-126-81-196.run.pinggy-free.link/daji.apk
     steps:
       - uses: actions/checkout@v4
 
       - name: Download APK
         run: |
-          curl -L --retry 5 --retry-delay 5 --retry-all-errors -o daji.apk --max-time 900 "$SRC"
+          curl -L --retry 3 --retry-delay 5 --retry-all-errors -o daji.apk --max-time 600 "$SRC"
           ls -l daji.apk; sha256sum daji.apk
+          test $(stat -c%s daji.apk) -gt 60000000
 
       - name: Publish release
         env:
