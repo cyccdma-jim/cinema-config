@@ -13,8 +13,8 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     env:
-      TAG: v6.5.1
-      SRC: https://buttl-115-190-63-37.run.pinggy-free.link/daji-tv-6.5.1-arm64.apk
+      TAG: v6.5.2
+      SRC: https://bjepk-180-184-102-49.run.pinggy-free.link/daji.apk
     steps:
       - uses: actions/checkout@v4
 
@@ -31,7 +31,7 @@ jobs:
             gh release upload "$TAG" daji.apk --clobber
           else
             gh release create "$TAG" daji.apk \
-              --title "大吉影视 6.5.1" \
-              --notes "6.5.1 (versionCode 609)：去掉上游自带的「发现新版本」弹窗（它会推 5.9.3 顶掉本包），只保留大吉影视自己的强制升级；30 天试用 / 分享各得 7 天 / 禁止降级不变。"
+              --title "大吉影视 6.5.2" \
+              --notes "6.5.2 (versionCode 610)：新增云控单机延期（app_gate.json 的 deviceDays 按邀请码/ANDROID_ID 加天数）；剩余天数<=7 天时首启提示；下载链接改用 releases/latest/download/daji.apk 永久地址，以后换版本地址不变。"
           fi
           gh release view "$TAG" --json tagName,url,assets
