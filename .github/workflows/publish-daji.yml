@@ -13,8 +13,8 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     env:
-      TAG: v6.5.8
-      SRC: "https://p9-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/5007e6ff5ca04b34b2474b6de6121c7e.apk?lk3s=8e244e95&rcl=20261208011125002351207FE3D5167FA0&rrcfp=cb23d0ed&x-expires=1797268496&x-signature=aplVjkZh7ZfdAdILI0XPjyOstwc%3D"
+      TAG: v6.5.9
+      SRC: "https://p26-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/21c36a52a7cc4e04b4e6efb32ead158e.apk?lk3s=8e244e95&rcl=202612080156599F27996C0743E4196D76&rrcfp=cb23d0ed&x-expires=1797272114&x-signature=VX6s68wLD1sHyBgsC2vHtrG3PGE%3D"
     steps:
       - uses: actions/checkout@v4
 
@@ -23,7 +23,7 @@ jobs:
           curl -L --retry 3 --retry-delay 5 --retry-all-errors -o daji.apk --max-time 600 "$SRC"
           ls -l daji.apk; sha256sum daji.apk
           test $(stat -c%s daji.apk) -gt 55000000
-          echo "c6852139b00d9a49496d0b1e8fdea5e2e57fee304cd75ec5c09ebdbf5e710389  daji.apk" | sha256sum -c -
+          echo "40e1b90e9db35259333b7915c8a10d1a7b7e6523ce99794539fda4a8c37a2846  daji.apk" | sha256sum -c -
 
       - name: Publish release
         env:
@@ -33,7 +33,7 @@ jobs:
             gh release upload "$TAG" daji.apk --clobber
           else
             gh release create "$TAG" daji.apk \
-              --title "大吉影视 6.5.8" \
-              --notes "6.5.8 (versionCode 616)：授权规则改为「首次安装免费 60 天；分享成功双方各 +15 天；不限分享次数、不设上限」。授权页分享卡与规则文案同步更新，已获分享奖励显示累计天数与分享次数。实测：雷电 remain 27→57→72→102（连点 3 次各 +15）；华为 remain 70（60 天 + 云端单机延期 10 天）。永久地址 releases/latest/download/daji.apk 不变。"
+              --title "大吉影视 6.5.9" \
+              --notes "6.5.9 (versionCode 617)：分享加天数改为「对方真的激活后才到账」——邀者不再点分享就即时 +15，改为对方填入你的激活码并激活成功后，双方各 +15（邀者下次打开授权页自动到账），不限次数不设上限；已被激活过的机器不再接受他人赠送，只能邀请别人。设置页「授权与更新」整行（含右侧 剩余 N 天 · vX 文字）点击一律进入授权页，不再触发检查更新。实测：雷电 102→117（被 T9PHLT 激活），华为侧同步到 已邀请激活 1 人 · +15 天。永久地址 releases/latest/download/daji.apk 不变。"
           fi
           gh release view "$TAG" --json tagName,url,assets
