@@ -1,18 +1,19 @@
 {
-  "checked_at": "2026-12-07 17:08:01 UTC",
+  "checked_at": "2026-12-07 17:16:11 UTC",
   "mode": "segment",
   "upstream_channels": 568,
   "current_channels": 568,
   "sampled": 30,
-  "upstream_ok": 28,
+  "upstream_ok": 27,
   "current_ok": 28,
-  "upstream_ratio": 0.933,
+  "upstream_ratio": 0.9,
   "current_ratio": 0.933,
   "unique_ratio": 0.944,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
     "http://zwebl02.cztv.com/live/channel01720Pnew.m3u8?auth_key=1796619930-3c1fa11f502f55e07b90a52e9611c265-0-4382e5bafcc6108d895d537af4ab5078",
-    "http://1.94.31.214/php/hebei.php?id=jjsh"
+    "http://1.94.31.214/php/hebei.php?id=jjsh",
+    "http://jsmov2.a.yximgs.com/bs3/video-hls/5216294367991385255_hlsb.m3u8"
   ]
 }
