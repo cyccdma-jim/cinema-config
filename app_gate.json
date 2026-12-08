@@ -3,13 +3,13 @@
   "trialDays": 60,
   "shareDays": 15,
   "maxBonusDays": 0,
-  "versionCode": 618,
-  "versionName": "6.6.0",
+  "versionCode": 619,
+  "versionName": "6.6.1",
   "downloadUrl": "https://cdn.gh-proxy.com/https://github.com/cyccdma-jim/cinema-config/releases/latest/download/daji.apk",
   "actTopic": "https://ntfy.sh/daji-act-92f7c1",
   "invitesUrl": "https://raw.githubusercontent.com/cyccdma-jim/cinema-config/main/invites.json",
   "codesUrl": "https://raw.githubusercontent.com/cyccdma-jim/cinema-config/main/codes.json",
-  "notice": "大吉影视 6.6.0：激活码要真实存在才能用——乱填的码会被拒（提示「激活码不存在」），所以必须让朋友先装好并打开一次「授权与更新」页，把他的 6 位码发给你。分享成功双方各 +15 天，不限次数不设上限；已被别人激活过的机器只能邀请别人。首装免费 60 天。",
+  "notice": "大吉影视 6.6.1：邀请码必须是真实存在的设备码（对方安装后打开一次「授权与更新」页，把他的 6 位码发给你）；乱填的码会提示「激活码不存在」。分享成功双方各 +15 天，不限次数不设上限；已被别人激活过的机器只能邀请别人。延期码每台机器限用一次。首装免费 60 天。",
   "deviceDays": [
     { "id": "T9PHLT", "days": 10, "note": "华为 DUB-AL00 测试机，单机延期实测" }
   ],
