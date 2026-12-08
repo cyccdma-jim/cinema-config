@@ -17,46 +17,74 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Collect activation events from ntfy topic
+      - name: Collect registry + activation events from ntfy topic
         run: |
           python3 - <<'PY'
           import json, os, urllib.request
 
           topic = os.environ.get('TOPIC', 'https://ntfy.sh/daji-act-92f7c1')
-          path = 'invites.json'
 
-          try:
-              data = json.load(open(path, encoding='utf-8'))
-          except Exception:
-              data = {'list': []}
-          items = data.setdefault('list', [])
+          def load(path, key):
+              try:
+                  d = json.load(open(path, encoding='utf-8'))
+              except Exception:
+                  d = {}
+              return d
+
+          cdata = load('codes.json', 'list')
+          codes = cdata.setdefault('list', [])
+          codeset = set(codes)
+
+          idata = load('invites.json', 'list')
+          items = idata.setdefault('list', [])
           seen = {i.get('n') for i in items if isinstance(i, dict)}
 
           try:
-              raw = urllib.request.urlopen(topic + '/json?poll=1&since=all', timeout=60).read().decode('utf-8')
+              body = urllib.request.urlopen(topic + '/json?poll=1&since=all', timeout=60).read().decode('utf-8')
           except Exception as e:
               print('ntfy read failed:', e)
-              raw = ''
+              body = ''
 
-          added = 0
-          for line in raw.splitlines():
+          regs, acts = [], []
+          for line in body.splitlines():
               line = line.strip()
-              if not line:
+              if not line or line[0] != '{':
                   continue
               try:
-                  ev = json.loads(line)
+                  msg = (json.loads(line).get('message') or '').strip()
               except Exception:
                   continue
-              msg = (ev.get('message') or '').strip()
-              if not msg.startswith('ACT|'):
-                  continue
-              parts = msg.split('|')
-              if len(parts) < 4:
-                  continue
-              inviter, invitee, ts = parts[1].upper(), parts[2].upper(), parts[3]
+              if msg.startswith('REG|'):
+                  p = msg.split('|')
+                  if len(p) >= 2:
+                      c = p[1].strip().upper()
+                      if len(c) == 6:
+                          regs.append(c)
+              elif msg.startswith('ACT|'):
+                  p = msg.split('|')
+                  if len(p) >= 4:
+                      acts.append(p)
+
+          # 1) 先吸收设备登记：只有登记过的 6 位码才能当邀请码
+          added_codes = 0
+          for c in regs:
+              if c not in codeset:
+                  codeset.add(c)
+                  codes.append(c)
+                  added_codes += 1
+          if added_codes:
+              cdata['updated'] = os.environ.get('GITHUB_RUN_ID')
+              json.dump(cdata, open('codes.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+          # 2) 再收激活事件：邀请人码必须在登记表里（防乱填、防垃圾事件）
+          added = 0
+          for p in acts:
+              inviter, invitee, ts = p[1].strip().upper(), p[2].strip().upper(), p[3]
               if inviter.startswith('TST') or invitee.startswith('TST'):
                   continue
-              if not inviter or not invitee or invitee in seen or inviter == invitee:
+              if not inviter or not invitee or inviter == invitee:
+                  continue
+              if inviter not in codeset or invitee in seen:
                   continue
               try:
                   ts = int(ts)
@@ -65,20 +93,21 @@ jobs:
               items.append({'by': inviter, 'n': invitee, 't': ts})
               seen.add(invitee)
               added += 1
+          if added:
+              idata['updated'] = os.environ.get('GITHUB_RUN_ID')
+              json.dump(idata, open('invites.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
-          data['updated'] = os.environ.get('GITHUB_RUN_ID')
-          json.dump(data, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-          print('added', added, 'total', len(items))
+          print('codes +%d total %d | invites +%d total %d' % (added_codes, len(codes), added, len(items)))
           PY
 
       - name: Commit if changed
         run: |
           git config user.name 'daji-bot'
           git config user.email 'daji-bot@users.noreply.github.com'
-          if git diff --quiet -- invites.json; then
+          if git diff --quiet -- invites.json codes.json; then
             echo 'no change'
           else
-            git add invites.json
-            git commit -m "invites: sync activation events"
+            git add invites.json codes.json
+            git commit -m "registry: sync codes/invites"
             git push
           fi
