@@ -13,8 +13,8 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     env:
-      TAG: v6.6.0
-      SRC: "https://p26-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/6e61103cd1e14a84a15e64471d1fd808.apk?lk3s=8e244e95&rcl=2026120811271799D84B46B8A1A936C5B7&rrcfp=cb23d0ed&x-expires=1797305762&x-signature=Ci%2BDkF88bX%2BeF0fmJhNwdlkHGcA%3D"
+      TAG: v6.6.1
+      SRC: "https://p26-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/c74e8e3109574dbb8a2d8d3e6b4bcf0e.apk?lk3s=8e244e95&rcl=2026120811271799D84B46B8A1A936C5B7&rrcfp=cb23d0ed&x-expires=1797306063&x-signature=NcC9SG%2FDb1690wvBNpQWqoRaTAU%3D"
     steps:
       - uses: actions/checkout@v4
 
@@ -23,7 +23,7 @@ jobs:
           curl -L --retry 3 --retry-delay 5 --retry-all-errors -o daji.apk --max-time 600 "$SRC"
           ls -l daji.apk; sha256sum daji.apk
           test $(stat -c%s daji.apk) -gt 55000000
-          echo "9c3af10a0317f8364c6b15d21fac955b24035c7e5dcce15383184eda4028ebb5  daji.apk" | sha256sum -c -
+          echo "dfe18db1e90c8283cdf1ec77fc58b24e992db388329606a2370504d7c3ce848c  daji.apk" | sha256sum -c -
 
       - name: Publish release
         env:
@@ -33,7 +33,7 @@ jobs:
             gh release upload "$TAG" daji.apk --clobber
           else
             gh release create "$TAG" daji.apk \
-              --title "大吉影视 6.6.0" \
-              --notes "6.6.0 (versionCode 618)：邀请码现在必须是真实存在的设备码——客户端打开授权页会自动把本机 6 位码登记到云端（REG 事件 → codes.json），别人填码时要先查到这台机器确实装过，乱填的码直接提示「激活码不存在」。这样做才能做到「对方真的激活才双方各+15」，也顺带滤掉垃圾事件。分享成功各 +15 不限次数，已被激活过的机器只能邀请别人；延期码（如 DAJI66）每台机器限用一次，重复使用提示「该延期码本机已经用过」。实测：新模拟器 60→67 天（DAJI66）；设置页整行点击进授权页。永久地址 releases/latest/download/daji.apk 不变。"
+              --title "大吉影视 6.6.1" \
+              --notes "6.6.1 (versionCode 619)：邀请码真实性校验 + 垃圾事件过滤。客户端打开授权页会把本机 6 位码登记到云端（REG → codes.json），别人填你的码时先校验这台机器真的存在；乱填的码提示「激活码不存在」。同时在算邀请奖励和判断「本机是否已被邀请过」时只认邀请人码已登记的记录，旧的垃圾 ACT 事件不再影响新机器。延期码（DAJI66 每机一次，重复使用提示已用过）实测 60→67 天。永久地址 releases/latest/download/daji.apk 不变。"
           fi
           gh release view "$TAG" --json tagName,url,assets
