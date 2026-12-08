@@ -1,15 +1,17 @@
 {
-  "checked_at": "2026-12-08 03:45:15 UTC",
+  "checked_at": "2026-12-08 07:03:34 UTC",
   "mode": "segment",
   "upstream_channels": 540,
   "current_channels": 540,
   "sampled": 30,
-  "upstream_ok": 30,
-  "current_ok": 30,
-  "upstream_ratio": 1.0,
-  "current_ratio": 1.0,
+  "upstream_ok": 29,
+  "current_ok": 29,
+  "upstream_ratio": 0.967,
+  "current_ratio": 0.967,
   "unique_ratio": 0.946,
   "decision": "accept",
   "reason": "全部检查通过",
-  "upstream_dead": []
+  "upstream_dead": [
+    "http://vip1.xinketongxun.fun:8082/tsfile/live/1026_1.m3u8"
+  ]
 }
