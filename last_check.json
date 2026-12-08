@@ -1,17 +1,15 @@
 {
-  "checked_at": "2026-12-08 00:56:55 UTC",
+  "checked_at": "2026-12-08 03:38:46 UTC",
   "mode": "segment",
   "upstream_channels": 540,
-  "current_channels": 568,
+  "current_channels": 540,
   "sampled": 30,
-  "upstream_ok": 29,
-  "current_ok": 28,
-  "upstream_ratio": 0.967,
-  "current_ratio": 0.933,
+  "upstream_ok": 30,
+  "current_ok": 30,
+  "upstream_ratio": 1.0,
+  "current_ratio": 1.0,
   "unique_ratio": 0.946,
   "decision": "accept",
   "reason": "全部检查通过",
-  "upstream_dead": [
-    "http://l.cztvcloud.com/channels/lantian/SXlongquan1/720p.m3u8"
-  ]
+  "upstream_dead": []
 }
