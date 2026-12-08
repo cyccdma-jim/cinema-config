@@ -1,17 +1,18 @@
 {
-  "checked_at": "2026-12-08 07:03:34 UTC",
+  "checked_at": "2026-12-08 13:05:37 UTC",
   "mode": "segment",
-  "upstream_channels": 540,
+  "upstream_channels": 571,
   "current_channels": 540,
   "sampled": 30,
-  "upstream_ok": 29,
+  "upstream_ok": 28,
   "current_ok": 29,
-  "upstream_ratio": 0.967,
+  "upstream_ratio": 0.933,
   "current_ratio": 0.967,
-  "unique_ratio": 0.946,
+  "unique_ratio": 0.947,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://vip1.xinketongxun.fun:8082/tsfile/live/1026_1.m3u8"
+    "http://8.138.7.223/tv/hxws.m3u8",
+    "http://l.cztvcloud.com/channels/lantian/SXlanxi1/720p.m3u8"
   ]
 }
