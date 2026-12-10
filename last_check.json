@@ -1,21 +1,18 @@
 {
-  "checked_at": "2026-12-10 01:19:29 UTC",
+  "checked_at": "2026-12-10 07:40:06 UTC",
   "mode": "segment",
-  "upstream_channels": 567,
+  "upstream_channels": 565,
   "current_channels": 567,
   "sampled": 30,
-  "upstream_ok": 25,
-  "current_ok": 25,
-  "upstream_ratio": 0.833,
-  "current_ratio": 0.833,
-  "unique_ratio": 0.945,
+  "upstream_ok": 28,
+  "current_ok": 26,
+  "upstream_ratio": 0.933,
+  "current_ratio": 0.867,
+  "unique_ratio": 0.949,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://120.76.248.139/live/bfgd/4200000113.m3u8",
-    "http://jrlive.jrntv.com/live/_definst_/shenghuos/playlist.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]",
-    "http://1.94.31.214/php/hebei.php?id=hbgg",
-    "http://live.zohi.tv:80/video/s10001-fztv-3/index.m3u8",
-    "https://svip.high24-playback.com/20250129/17159_7bca93c4/2000k/hls/mixed.m3u8"
+    "http://1.94.31.214/php/hebei.php?id=hbds",
+    "http://cdn9.163189.xyz/smt3.1.1.php?id=Tvbclassic"
   ]
 }
