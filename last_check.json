@@ -1,22 +1,19 @@
 {
-  "checked_at": "2026-12-11 07:34:30 UTC",
+  "checked_at": "2026-12-11 13:18:13 UTC",
   "mode": "segment",
-  "upstream_channels": 547,
+  "upstream_channels": 574,
   "current_channels": 547,
   "sampled": 30,
-  "upstream_ok": 24,
+  "upstream_ok": 27,
   "current_ok": 26,
-  "upstream_ratio": 0.8,
+  "upstream_ratio": 0.9,
   "current_ratio": 0.867,
-  "unique_ratio": 0.94,
+  "unique_ratio": 0.943,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://1.94.31.214/php/hebei.php?id=hbgg",
-    "http://l.cztvcloud.com/channels/lantian/SXdongyang1/720p.m3u8",
-    "http://l.cztvcloud.com/channels/lantian/SXqingyuan1/720p.m3u8?fbl=",
-    "http://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8?zzhed",
-    "http://live.zohi.tv/video/s10001-fztv-4/index.m3u8",
+    "https://gcwbndali.v.myalicdn.com/gcwbnd/ipanda1000_2/index.m3u8",
+    "http://8.138.7.223/tv/shtv.php?id=dycj",
     "http://jsmov2.a.yximgs.com/bs3/video-hls/5232901391302199073_hlsb.m3u8"
   ]
 }
