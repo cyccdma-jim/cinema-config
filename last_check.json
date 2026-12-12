@@ -1,19 +1,17 @@
 {
-  "checked_at": "2026-12-12 01:13:00 UTC",
+  "checked_at": "2026-12-12 07:16:31 UTC",
   "mode": "segment",
-  "upstream_channels": 574,
+  "upstream_channels": 550,
   "current_channels": 574,
   "sampled": 30,
-  "upstream_ok": 27,
+  "upstream_ok": 29,
   "current_ok": 27,
-  "upstream_ratio": 0.9,
+  "upstream_ratio": 0.967,
   "current_ratio": 0.9,
-  "unique_ratio": 0.943,
+  "unique_ratio": 0.949,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "https://gcwbndali.v.myalicdn.com/gcwbnd/ipanda1000_2/index.m3u8",
-    "http://8.138.7.223/tv/shtv.php?id=dycj",
-    "http://jsmov2.a.yximgs.com/bs3/video-hls/5232901391302199073_hlsb.m3u8"
+    "http://e2.woc.iiiya.cn:28888/rtp/239.61.2.11:8060"
   ]
 }
