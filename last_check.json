@@ -1,19 +1,22 @@
 {
-  "checked_at": "2026-12-13 13:01:30 UTC",
+  "checked_at": "2026-12-13 19:00:12 UTC",
   "mode": "segment",
   "upstream_channels": 566,
   "current_channels": 566,
   "sampled": 30,
-  "upstream_ok": 27,
-  "current_ok": 26,
-  "upstream_ratio": 0.9,
-  "current_ratio": 0.867,
+  "upstream_ok": 24,
+  "current_ok": 24,
+  "upstream_ratio": 0.8,
+  "current_ratio": 0.8,
   "unique_ratio": 0.943,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
     "https://gcwbndali.v.myalicdn.com/gcwbnd/ipanda1000_2/index.m3u8",
+    "http://ali-m-l.cztv.com/channels/lantian/channel010/720p.m3u8",
     "http://jrlive.jrntv.com/live/_definst_/shenghuos/playlist.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]",
+    "http://ali-m-l.cztv.com/channels/lantian/channel012/1080p.m3u8",
+    "http://ali-m-l.cztv.com/channels/lantian/channel012/1080p.m3u8",
     "http://iptv.4666888.xyz/iptv2A.php?id=29"
   ]
 }
