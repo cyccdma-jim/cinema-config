@@ -1,20 +1,19 @@
 {
-  "checked_at": "2026-12-13 07:47:30 UTC",
+  "checked_at": "2026-12-13 13:01:30 UTC",
   "mode": "segment",
   "upstream_channels": 566,
   "current_channels": 566,
   "sampled": 30,
-  "upstream_ok": 26,
-  "current_ok": 25,
-  "upstream_ratio": 0.867,
-  "current_ratio": 0.833,
-  "unique_ratio": 0.945,
+  "upstream_ok": 27,
+  "current_ok": 26,
+  "upstream_ratio": 0.9,
+  "current_ratio": 0.867,
+  "unique_ratio": 0.943,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
+    "https://gcwbndali.v.myalicdn.com/gcwbnd/ipanda1000_2/index.m3u8",
     "http://jrlive.jrntv.com/live/_definst_/shenghuos/playlist.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]",
-    "http://1.94.31.214/php/hebei.php?id=hbys",
-    "http://phonehw.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9mZiZjZG5leF9pZD1od19waG9uZSZlcz0xNzk3MTQ1MjYyJnV1aWQ9NDU1YzM4YjlhY2JlNDExZjg0NWNmNWI5MmE0MDhiMGUmcz1hM2RmZTZmMDAzYzczYTI1ZjZmMWFiMjRmOGNmZjVjOSZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNDSJMPP360.m3u8",
-    "http://jsmov2.a.yximgs.com/bs3/video-hls/5232901391302199073_hlsb.m3u8"
+    "http://iptv.4666888.xyz/iptv2A.php?id=29"
   ]
 }
