@@ -1,19 +1,20 @@
 {
-  "checked_at": "2026-12-14 19:15:10 UTC",
+  "checked_at": "2026-12-15 01:16:33 UTC",
   "mode": "segment",
-  "upstream_channels": 541,
+  "upstream_channels": 545,
   "current_channels": 541,
   "sampled": 30,
-  "upstream_ok": 27,
+  "upstream_ok": 26,
   "current_ok": 27,
-  "upstream_ratio": 0.9,
+  "upstream_ratio": 0.867,
   "current_ratio": 0.9,
-  "unique_ratio": 0.946,
+  "unique_ratio": 0.943,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://vip1.xinketongxun.fun:8082/tsfile/live/1026_1.m3u8",
-    "http://stream.snrtv.com/sxbc-star-rAFKP3.m3u8",
-    "http://iptv.4666888.xyz/iptv2A.php?id=34"
+    "http://120.76.248.139/live/bfgd/4200000122.m3u8",
+    "http://1.94.31.214/php/hebei.php?id=hbds",
+    "http://iptv.4666888.xyz/iptv2A.php?id=30",
+    "http://live.zohi.tv:80/video/s10001-fztv-3/index.m3u8"
   ]
 }
