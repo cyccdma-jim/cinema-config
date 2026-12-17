@@ -1,17 +1,18 @@
 {
-  "checked_at": "2026-12-17 12:37:39 UTC",
+  "checked_at": "2026-12-17 18:31:24 UTC",
   "mode": "segment",
-  "upstream_channels": 567,
-  "current_channels": 569,
+  "upstream_channels": 557,
+  "current_channels": 567,
   "sampled": 30,
-  "upstream_ok": 29,
-  "current_ok": 26,
-  "upstream_ratio": 0.967,
-  "current_ratio": 0.867,
-  "unique_ratio": 0.949,
+  "upstream_ok": 28,
+  "current_ok": 28,
+  "upstream_ratio": 0.933,
+  "current_ratio": 0.933,
+  "unique_ratio": 0.946,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://1.94.31.214/php/hebei.php?id=hbds"
+    "https://gcwbndali.v.myalicdn.com/gcwbnd/ipanda1000_2/index.m3u8",
+    "http://8.138.7.223/tv/shtv.php?id=xjs"
   ]
 }
