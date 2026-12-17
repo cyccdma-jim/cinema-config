@@ -1,18 +1,19 @@
 {
-  "checked_at": "2026-12-17 00:41:04 UTC",
+  "checked_at": "2026-12-17 06:43:52 UTC",
   "mode": "segment",
-  "upstream_channels": 544,
-  "current_channels": 577,
+  "upstream_channels": 569,
+  "current_channels": 544,
   "sampled": 30,
-  "upstream_ok": 28,
+  "upstream_ok": 27,
   "current_ok": 27,
-  "upstream_ratio": 0.933,
+  "upstream_ratio": 0.9,
   "current_ratio": 0.9,
-  "unique_ratio": 0.943,
+  "unique_ratio": 0.949,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://live.zohi.tv/video/s10001-fztv-3/index.m3u8",
-    "http://1.94.31.214/php/hebei.php?id=jjsh"
+    "http://223.78.65.165:9901/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0",
+    "http://1.94.31.214/php/hebei.php?id=jjsh",
+    "http://live.zohi.tv/video/s10001-fztv-4/index.m3u8"
   ]
 }
