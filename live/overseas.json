@@ -1,0 +1,11 @@
+{
+ "sites": [],
+ "lives": [
+  {
+   "name": "海外直连",
+   "type": 0,
+   "url": "https://raw.githubusercontent.com/cyccdma-jim/cinema-config/main/live/overseas.m3u",
+   "playerType": 1
+  }
+ ]
+}
