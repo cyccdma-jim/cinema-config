@@ -1,0 +1,36 @@
+name: sync-daji-sources
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-daji-sources.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 下载大吉合集（免 jar 版）
+        run: |
+          mkdir -p live
+          curl -fsSL --retry 3 --max-time 180 -o live/daji-sources.json "https://aka.doubaocdn.com/s/CK8aSEBfRi"
+          python3 - <<'PY'
+          import json
+          d = json.load(open('live/daji-sources.json', encoding='utf-8'))
+          print('sites', len(d.get('sites', [])), 'parses', len(d.get('parses', [])),
+                'liveGroups', len(d.get('lives', [])), 'channels', sum(len(g.get('channels', [])) for g in d.get('lives', [])))
+          assert len(d.get('sites', [])) >= 25, 'sites 异常'
+          assert len(d.get('lives', [])) >= 1, 'lives 异常'
+          PY
+
+      - name: 提交
+        run: |
+          git config user.name "daji-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add live
+          git commit -m "feat: 发布大吉合集接口（28 采集站 + 11 解析 + 544 直播）" || echo "no change"
+          git push
