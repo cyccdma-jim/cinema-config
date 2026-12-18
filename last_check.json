@@ -1,19 +1,20 @@
 {
-  "checked_at": "2026-12-18 00:39:41 UTC",
+  "checked_at": "2026-12-18 06:41:24 UTC",
   "mode": "segment",
-  "upstream_channels": 567,
-  "current_channels": 557,
+  "upstream_channels": 557,
+  "current_channels": 567,
   "sampled": 30,
-  "upstream_ok": 27,
-  "current_ok": 27,
-  "upstream_ratio": 0.9,
-  "current_ratio": 0.9,
-  "unique_ratio": 0.949,
+  "upstream_ok": 26,
+  "current_ok": 28,
+  "upstream_ratio": 0.867,
+  "current_ratio": 0.933,
+  "unique_ratio": 0.95,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://jrlive.jrntv.com/live/_definst_/dangjians/playlist.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]",
-    "http://l.cztvcloud.com/channels/lantian/SXshangyu1/720p.m3u8?zzhed",
-    "http://iptv.4666888.xyz/iptv2A.php?id=30"
+    "http://live.zohi.tv/video/s10001-fztv-3/index.m3u8",
+    "http://1.94.31.214/php/hebei.php?id=hbds",
+    "http://iptv.4666888.xyz/iptv2A.php?id=34",
+    "http://8.138.7.223/tv/shtv.php?id=ly"
   ]
 }
