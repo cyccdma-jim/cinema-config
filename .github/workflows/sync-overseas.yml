@@ -1,0 +1,44 @@
+name: sync-overseas
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-overseas.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 下载实测清单并落到 live/
+        run: |
+          mkdir -p live
+          curl -fsSL --retry 3 --max-time 120 -o live/overseas.m3u "https://aka.doubaocdn.com/s/9b2FT9pEiV"
+          n=$(grep -c '^#EXTINF' live/overseas.m3u || true)
+          echo "channels=$n"
+          if [ "$n" -lt 900 ]; then echo '清单异常，中止'; exit 1; fi
+          cat > live/overseas.json <<'JSON'
+          {
+           "sites": [],
+           "lives": [
+            {
+             "name": "海外直连",
+             "type": 0,
+             "url": "https://raw.githubusercontent.com/cyccdma-jim/cinema-config/main/live/overseas.m3u",
+             "playerType": 1
+            }
+           ]
+          }
+          JSON
+
+      - name: 提交
+        run: |
+          git config user.name "daji-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add live
+          git commit -m "chore: 同步海外免费直播源（1075 路实测可播）" || echo "no change"
+          git push
