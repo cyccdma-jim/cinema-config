@@ -1,20 +1,21 @@
 {
-  "checked_at": "2026-12-18 06:41:24 UTC",
+  "checked_at": "2026-12-18 12:39:01 UTC",
   "mode": "segment",
-  "upstream_channels": 557,
-  "current_channels": 567,
+  "upstream_channels": 566,
+  "current_channels": 557,
   "sampled": 30,
-  "upstream_ok": 26,
-  "current_ok": 28,
-  "upstream_ratio": 0.867,
-  "current_ratio": 0.933,
-  "unique_ratio": 0.95,
+  "upstream_ok": 25,
+  "current_ok": 23,
+  "upstream_ratio": 0.833,
+  "current_ratio": 0.767,
+  "unique_ratio": 0.952,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://live.zohi.tv/video/s10001-fztv-3/index.m3u8",
-    "http://1.94.31.214/php/hebei.php?id=hbds",
-    "http://iptv.4666888.xyz/iptv2A.php?id=34",
-    "http://8.138.7.223/tv/shtv.php?id=ly"
+    "https://gcwbndali.v.myalicdn.com/gcwbnd/ipanda1000_2/index.m3u8",
+    "http://1.94.31.214/php/hebei.php?id=hbgg",
+    "http://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8",
+    "http://iptv.4666888.xyz/iptv2A.php?id=30",
+    "http://php.jdshipin.com/TVOD/iptv.php?id=j2"
   ]
 }
