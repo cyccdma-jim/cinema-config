@@ -14,8 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TAG: v6.6.3
-      SRC_A64: "https://litter.catbox.moe/leb9ph.apk"
-      SRC_V7A: "https://litter.catbox.moe/o4exto.apk"
+      SRC_A64: "https://github.com/cyccdma-jim/cinema-config/releases/download/v6.6.3/daji.apk"
+      SRC_V7A: "https://litter.catbox.moe/0erhd3.apk"
     steps:
       - uses: actions/checkout@v4
 
@@ -27,7 +27,7 @@ jobs:
           ls -l daji.apk daji-v7a.apk
           sha256sum daji.apk daji-v7a.apk
           echo "aeedf976e4afc2de9a93d6b241d13fa0dd18082583072d8706eac61c8beafd7b  daji.apk" | sha256sum -c -
-          echo "7a95b21a27d98fa2a5b766091d67991517f7372c18e5b4ed751bf92bc095425f  daji-v7a.apk" | sha256sum -c -
+          echo "b3fe876df414652887ef4aeb481f9fbdc5bb933bc43332066d0d7cdb576ddd0b  daji-v7a.apk" | sha256sum -c -
 
       - name: Publish release
         env:
@@ -38,6 +38,6 @@ jobs:
           else
             gh release create "$TAG" daji.apk daji-v7a.apk \
               --title "大吉影视 6.6.3" \
-              --notes "6.6.3 (versionCode 621)：修 32 位盒子装不上的问题——新增 armeabi-v7a 包 daji-v7a.apk；手机 64 位继续用 daji.apk。客户端用进程位数（Process.is64Bit）判断该下哪个包，32 位进程一律拿 v7a 包，强制升级/检查更新都给对的那一个。永久地址不变：releases/latest/download/daji.apk（64 位）、releases/latest/download/daji-v7a.apk（32 位）。"
+              --notes "6.6.3 (versionCode 621)：修 32 位老盒子（Android 6）装不上的问题。32 位包 daji-v7a.apk 改成 minSdk 21 并补 v1 签名，安卓 6 起可装；64 位手机继续用 daji.apk。永久地址不变。"
           fi
           gh release view "$TAG" --json tagName,url,assets
