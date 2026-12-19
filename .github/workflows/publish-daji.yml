@@ -13,9 +13,9 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     env:
-      TAG: v6.6.2
-      SRC_A64: "https://litter.catbox.moe/czjt1w.apk"
-      SRC_V7A: "https://litter.catbox.moe/o08zdk.apk"
+      TAG: v6.6.3
+      SRC_A64: "https://litter.catbox.moe/leb9ph.apk"
+      SRC_V7A: "https://litter.catbox.moe/o4exto.apk"
     steps:
       - uses: actions/checkout@v4
 
@@ -26,8 +26,8 @@ jobs:
           curl -L --retry 3 --retry-delay 5 --retry-all-errors -o daji-v7a.apk --max-time 900 "$SRC_V7A"
           ls -l daji.apk daji-v7a.apk
           sha256sum daji.apk daji-v7a.apk
-          echo "1ee0e0552aa2a285719e25ab93cee6d913e8ee57da9905041aa700bb689e0ca0  daji.apk" | sha256sum -c -
-          echo "cc495c80adc8dd0e51a156bb148875b25295cae8616ae8f998a5e36a7e929a7f  daji-v7a.apk" | sha256sum -c -
+          echo "aeedf976e4afc2de9a93d6b241d13fa0dd18082583072d8706eac61c8beafd7b  daji.apk" | sha256sum -c -
+          echo "7a95b21a27d98fa2a5b766091d67991517f7372c18e5b4ed751bf92bc095425f  daji-v7a.apk" | sha256sum -c -
 
       - name: Publish release
         env:
@@ -37,7 +37,7 @@ jobs:
             gh release upload "$TAG" daji.apk daji-v7a.apk --clobber
           else
             gh release create "$TAG" daji.apk daji-v7a.apk \
-              --title "大吉影视 6.6.2" \
-              --notes "6.6.2 (versionCode 620)：新增 32 位 ARM 版本（daji-v7a.apk），小米盒子/电视盒子这类 32 位 Android 设备终于能装了；手机 64 位继续用 daji.apk。客户端会按设备 CPU 自动判断该下哪个包，强制升级/检查更新都给对的那个。永久地址不变：releases/latest/download/daji.apk（64 位）、releases/latest/download/daji-v7a.apk（32 位）。"
+              --title "大吉影视 6.6.3" \
+              --notes "6.6.3 (versionCode 621)：修 32 位盒子装不上的问题——新增 armeabi-v7a 包 daji-v7a.apk；手机 64 位继续用 daji.apk。客户端用进程位数（Process.is64Bit）判断该下哪个包，32 位进程一律拿 v7a 包，强制升级/检查更新都给对的那一个。永久地址不变：releases/latest/download/daji.apk（64 位）、releases/latest/download/daji-v7a.apk（32 位）。"
           fi
           gh release view "$TAG" --json tagName,url,assets
