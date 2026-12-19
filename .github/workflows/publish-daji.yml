@@ -13,27 +13,31 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     env:
-      TAG: v6.6.1
-      SRC: "https://p26-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/c74e8e3109574dbb8a2d8d3e6b4bcf0e.apk?lk3s=8e244e95&rcl=2026120811271799D84B46B8A1A936C5B7&rrcfp=cb23d0ed&x-expires=1797306063&x-signature=NcC9SG%2FDb1690wvBNpQWqoRaTAU%3D"
+      TAG: v6.6.2
+      SRC_A64: "https://aka.doubaocdn.com/s/BnXBMuPbld"
+      SRC_V7A: "https://aka.doubaocdn.com/s/X4ZsMTjwtG"
     steps:
       - uses: actions/checkout@v4
 
-      - name: Download APK
+      - name: Download APKs
         run: |
-          curl -L --retry 3 --retry-delay 5 --retry-all-errors -o daji.apk --max-time 600 "$SRC"
-          ls -l daji.apk; sha256sum daji.apk
-          test $(stat -c%s daji.apk) -gt 55000000
-          echo "dfe18db1e90c8283cdf1ec77fc58b24e992db388329606a2370504d7c3ce848c  daji.apk" | sha256sum -c -
+          set -e
+          curl -L --retry 3 --retry-delay 5 --retry-all-errors -o daji.apk --max-time 900 "$SRC_A64"
+          curl -L --retry 3 --retry-delay 5 --retry-all-errors -o daji-v7a.apk --max-time 900 "$SRC_V7A"
+          ls -l daji.apk daji-v7a.apk
+          sha256sum daji.apk daji-v7a.apk
+          echo "1ee0e0552aa2a285719e25ab93cee6d913e8ee57da9905041aa700bb689e0ca0  daji.apk" | sha256sum -c -
+          echo "cc495c80adc8dd0e51a156bb148875b25295cae8616ae8f998a5e36a7e929a7f  daji-v7a.apk" | sha256sum -c -
 
       - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" daji.apk --clobber
+            gh release upload "$TAG" daji.apk daji-v7a.apk --clobber
           else
-            gh release create "$TAG" daji.apk \
-              --title "大吉影视 6.6.1" \
-              --notes "6.6.1 (versionCode 619)：邀请码真实性校验 + 垃圾事件过滤。客户端打开授权页会把本机 6 位码登记到云端（REG → codes.json），别人填你的码时先校验这台机器真的存在；乱填的码提示「激活码不存在」。同时在算邀请奖励和判断「本机是否已被邀请过」时只认邀请人码已登记的记录，旧的垃圾 ACT 事件不再影响新机器。延期码（DAJI66 每机一次，重复使用提示已用过）实测 60→67 天。永久地址 releases/latest/download/daji.apk 不变。"
+            gh release create "$TAG" daji.apk daji-v7a.apk \
+              --title "大吉影视 6.6.2" \
+              --notes "6.6.2 (versionCode 620)：新增 32 位 ARM 版本（daji-v7a.apk），小米盒子/电视盒子这类 32 位 Android 设备终于能装了；手机 64 位继续用 daji.apk。客户端会按设备 CPU 自动判断该下哪个包，「检查更新/强制升级」都会给对的那一个。永久地址不变：releases/latest/download/daji.apk（64 位）、releases/latest/download/daji-v7a.apk（32 位）。"
           fi
           gh release view "$TAG" --json tagName,url,assets
