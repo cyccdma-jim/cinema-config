@@ -14,8 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TAG: v6.6.2
-      SRC_A64: "https://aka.doubaocdn.com/s/BnXBMuPbld"
-      SRC_V7A: "https://aka.doubaocdn.com/s/X4ZsMTjwtG"
+      SRC_A64: "https://litter.catbox.moe/czjt1w.apk"
+      SRC_V7A: "https://litter.catbox.moe/o08zdk.apk"
     steps:
       - uses: actions/checkout@v4
 
@@ -38,6 +38,6 @@ jobs:
           else
             gh release create "$TAG" daji.apk daji-v7a.apk \
               --title "大吉影视 6.6.2" \
-              --notes "6.6.2 (versionCode 620)：新增 32 位 ARM 版本（daji-v7a.apk），小米盒子/电视盒子这类 32 位 Android 设备终于能装了；手机 64 位继续用 daji.apk。客户端会按设备 CPU 自动判断该下哪个包，「检查更新/强制升级」都会给对的那一个。永久地址不变：releases/latest/download/daji.apk（64 位）、releases/latest/download/daji-v7a.apk（32 位）。"
+              --notes "6.6.2 (versionCode 620)：新增 32 位 ARM 版本（daji-v7a.apk），小米盒子/电视盒子这类 32 位 Android 设备终于能装了；手机 64 位继续用 daji.apk。客户端会按设备 CPU 自动判断该下哪个包，强制升级/检查更新都给对的那个。永久地址不变：releases/latest/download/daji.apk（64 位）、releases/latest/download/daji-v7a.apk（32 位）。"
           fi
           gh release view "$TAG" --json tagName,url,assets
