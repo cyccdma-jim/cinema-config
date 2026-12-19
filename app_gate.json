@@ -11,7 +11,7 @@
   "actTopic": "https://ntfy.sh/daji-act-92f7c1",
   "invitesUrl": "https://raw.githubusercontent.com/cyccdma-jim/cinema-config/main/invites.json",
   "codesUrl": "https://raw.githubusercontent.com/cyccdma-jim/cinema-config/main/codes.json",
-  "notice": "大吉影视 6.6.3：新增 32 位 ARM 版本，小米盒子/电视盒子可以正常安装了。客户端会按设备如实选包，不用你自己挑。首装免费 60 天，分享激活双方各 +15 天，不限次数不设上限。",
+  "notice": "大吉影视 6.6.3：32 位包已适配安卓 6 及以上（小米盒子/老电视盒子可直接安装），64 位手机照常用。客户端按设备自动选包，不用自己挑。首装免费 60 天，分享激活双方各 +15 天，不限次数不设上限。",
   "deviceDays": [
     { "id": "T9PHLT", "days": 10, "note": "华为 DUB-AL00 测试机，单机延期实测" }
   ],
