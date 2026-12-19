@@ -1,0 +1,41 @@
+name: publish-daji-legacy-apk
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-daji-legacy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      TAG: v6.6.3
+      SRC_LEGACY: "https://litter.catbox.moe/wtplax.apk"
+      SHA_LEGACY: "b4a8adc57264d13dda4585221682219694b21b24aaf3d759c55aa0092ac3a79a"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download legacy APK
+        run: |
+          set -e
+          curl -L --retry 3 --retry-delay 5 --retry-all-errors -o daji-legacy.apk --max-time 900 "$SRC_LEGACY"
+          ls -l daji-legacy.apk
+          sha256sum daji-legacy.apk
+          echo "$SHA_LEGACY  daji-legacy.apk" | sha256sum -c -
+
+      - name: Publish legacy asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" daji-legacy.apk --clobber
+          else
+            gh release create "$TAG" daji-legacy.apk \
+              --title "大吉影视 6.6.3" \
+              --notes "老系统专用包：Android 5.1 (API 22) 起可装。"
+          fi
+          gh release view "$TAG" --json tagName,url,assets
