@@ -1,18 +1,19 @@
 {
-  "checked_at": "2026-12-18 18:34:58 UTC",
+  "checked_at": "2026-12-19 00:38:25 UTC",
   "mode": "segment",
-  "upstream_channels": 558,
-  "current_channels": 566,
+  "upstream_channels": 568,
+  "current_channels": 558,
   "sampled": 30,
-  "upstream_ok": 28,
-  "current_ok": 24,
-  "upstream_ratio": 0.933,
-  "current_ratio": 0.8,
-  "unique_ratio": 0.95,
+  "upstream_ok": 27,
+  "current_ok": 26,
+  "upstream_ratio": 0.9,
+  "current_ratio": 0.867,
+  "unique_ratio": 0.949,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://1.94.31.214/php/hebei.php?id=hbgg",
-    "http://iptv.4666888.xyz/iptv2A.php?id=31"
+    "http://jrlive.jrntv.com/live/_definst_/shenghuos/playlist.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]",
+    "http://1.94.31.214/php/hebei.php?id=sekj",
+    "http://live.zohi.tv/video/s10001-fztv-4/index.m3u8"
   ]
 }
