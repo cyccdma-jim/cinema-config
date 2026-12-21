@@ -1,0 +1,61 @@
+name: merge-healthy
+
+on:
+  push:
+    paths:
+      - '.github/workflows/merge-healthy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 拉取 healthy 源并合并（按 api 去重）
+        run: |
+          curl -fsSL --retry 3 --max-time 120 -o /tmp/healthy.json "https://raw.githubusercontent.com/hebijunge/tvbox-config/main/exports/healthy.json"
+          python3 - <<'PY'
+          import json
+          p = 'live/daji-sources.json'
+          ours = json.load(open(p, encoding='utf-8'))
+          new = json.load(open('/tmp/healthy.json', encoding='utf-8'))
+          norm = lambda u: (u or '').strip().rstrip('/').lower()
+          used_api = {norm(s.get('api')) for s in ours['sites']}
+          used_key = {s.get('key') for s in ours['sites']}
+          adds = 0
+          for s in new.get('sites', []):
+              api = norm(s.get('api'))
+              if not api or api in used_api:
+                  continue
+              s = dict(s)
+              k = s.get('key') or s.get('name') or 'site'
+              while k in used_key:
+                  k = k + '-h'
+              s['key'] = k
+              used_key.add(k)
+              used_api.add(api)
+              ours['sites'].append(s)
+              adds += 1
+          used_pu = {norm(x.get('url')) for x in ours['parses']}
+          padds = 0
+          for x in new.get('parses', []):
+              u = norm(x.get('url'))
+              if not u or u in used_pu:
+                  continue
+              used_pu.add(u)
+              ours['parses'].append(x)
+              padds += 1
+          json.dump(ours, open(p, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+          print('新增站点', adds, '新增解析', padds, '总站点', len(ours['sites']), '总解析', len(ours['parses']))
+          PY
+
+      - name: 提交
+        run: |
+          git config user.name "daji-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add live/daji-sources.json
+          if git diff --staged --quiet; then echo no-change; else git commit -m "feat: 合并 hebijunge/healthy 站点（api 去重）"; git push; fi
