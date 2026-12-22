@@ -1,17 +1,18 @@
 {
-  "checked_at": "2026-12-22 11:10:24 UTC",
+  "checked_at": "2026-12-22 13:29:27 UTC",
   "mode": "segment",
   "upstream_channels": 556,
-  "current_channels": 554,
+  "current_channels": 556,
   "sampled": 30,
-  "upstream_ok": 29,
+  "upstream_ok": 28,
   "current_ok": 28,
-  "upstream_ratio": 0.967,
+  "upstream_ratio": 0.933,
   "current_ratio": 0.933,
   "unique_ratio": 0.946,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
+    "https://phoneqq.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5Nzk0MDgzNyZ1dWlkPTIxNTVkYjM2NDVjMTQzOWRiMzRjM2JhNjI4NWQ2NmI5JnM9Mzk1ODU5YzNkMGNkNjA5YTBhNTJjYmYwYjRhNjdlNGMmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA,/JYJSMPP360.m3u8",
     "http://cdn9.163189.xyz/smt1.1.php?id=pearl_twn"
   ]
 }
