@@ -14,7 +14,8 @@
   "codesUrl": "https://raw.githubusercontent.com/cyccdma-jim/cinema-config/main/codes.json",
   "notice": "大吉影视 6.6.3：新增安卓 5.1 老系统专用包（小米盒子/老电视盒子可直装），64 位手机、32 位安卓6+ 照常用。客户端按设备自动选包。首装免费 60 天，分享激活双方各 +15 天，不限次数不设上限。",
   "deviceDays": [
-    { "id": "T9PHLT", "days": 10, "note": "华为 DUB-AL00 测试机，单机延期实测" }
+    { "id": "T9PHLT", "days": 10, "note": "华为 DUB-AL00 测试机，单机延期实测" },
+    { "id": "M9LJN7", "days": 200, "note": "单独延期 200 天（2026-12-22）" }
   ],
   "extendCodes": [
     { "code": "DAJI66", "days": 7, "note": "通用延期码示例：每台机器限用一次，可自行改 code/days" }
