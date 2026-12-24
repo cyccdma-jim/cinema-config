@@ -1,20 +1,21 @@
 {
-  "checked_at": "2026-12-23 22:35:10 UTC",
+  "checked_at": "2026-12-24 04:51:59 UTC",
   "mode": "segment",
-  "upstream_channels": 554,
-  "current_channels": 553,
+  "upstream_channels": 542,
+  "current_channels": 554,
   "sampled": 30,
-  "upstream_ok": 26,
-  "current_ok": 28,
-  "upstream_ratio": 0.867,
-  "current_ratio": 0.933,
+  "upstream_ok": 25,
+  "current_ok": 27,
+  "upstream_ratio": 0.833,
+  "current_ratio": 0.9,
   "unique_ratio": 0.946,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://bp-resource-dfl.bestv.cn/155/3/video.m3u8",
-    "http://zwebl02.cztv.com/live/channel01720Pnew.m3u8?auth_key=1798049102-5d0a66c00a10e5bc96c605052b6a5713-0-38b6e2163f634ef5d2fab83f30d694b0",
-    "http://zjtv-wshls.homecdn.com/live/2aa16.m3u8",
-    "http://120.76.248.139/live/bfgd/4200000071.m3u8"
+    "http://120.76.248.139/live/bfgd/4200000473.m3u8",
+    "http://8.138.7.223/tv/gzjs.m3u8",
+    "http://1.94.31.214/php/hebei.php?id=nmpd",
+    "http://l.cztvcloud.com/channels/lantian/SXkaihua2/720p.m3u8?zzhed#http://l.cztvcloud.com/channels/lantian/SXkaihua2/720p.m3u8zzhed#http://l.cztvcloud.com/channels/lantian/SXkaihua2/720p.m3u8",
+    "http://live.zohi.tv/video/s10001-fztv-4/index.m3u8"
   ]
 }
