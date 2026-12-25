@@ -1,18 +1,21 @@
 {
-  "checked_at": "2026-12-25 13:03:29 UTC",
+  "checked_at": "2026-12-25 22:29:36 UTC",
   "mode": "segment",
-  "upstream_channels": 543,
-  "current_channels": 542,
+  "upstream_channels": 537,
+  "current_channels": 543,
   "sampled": 30,
-  "upstream_ok": 28,
-  "current_ok": 26,
-  "upstream_ratio": 0.933,
-  "current_ratio": 0.867,
-  "unique_ratio": 0.954,
+  "upstream_ok": 25,
+  "current_ok": 24,
+  "upstream_ratio": 0.833,
+  "current_ratio": 0.8,
+  "unique_ratio": 0.95,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://live.zohi.tv:80/video/s10001-fztv-3/index.m3u8",
-    "http://iptv.4666888.xyz/iptv2A.php?id=34"
+    "http://bp-resource-dfl.bestv.cn/148/3/video.m3u8",
+    "http://120.76.248.139/live/bfgd/4200000108.m3u8",
+    "http://120.76.248.139/live/bfgd/4200000282.m3u8",
+    "http://120.76.248.139/live/bfgd/4200000071.m3u8",
+    "https://raw.githubusercontent.com/ChiSheng9/iptv/master/TV14.m3u8"
   ]
 }
