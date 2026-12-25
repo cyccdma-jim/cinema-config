@@ -1,18 +1,18 @@
 {
-  "checked_at": "2026-12-25 04:37:16 UTC",
+  "checked_at": "2026-12-25 13:03:29 UTC",
   "mode": "segment",
-  "upstream_channels": 542,
-  "current_channels": 548,
+  "upstream_channels": 543,
+  "current_channels": 542,
   "sampled": 30,
   "upstream_ok": 28,
-  "current_ok": 29,
+  "current_ok": 26,
   "upstream_ratio": 0.933,
-  "current_ratio": 0.967,
-  "unique_ratio": 0.948,
+  "current_ratio": 0.867,
+  "unique_ratio": 0.954,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://223.78.65.165:9901/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0",
-    "http://live.zohi.tv/video/s10001-fztv-3/index.m3u8"
+    "http://live.zohi.tv:80/video/s10001-fztv-3/index.m3u8",
+    "http://iptv.4666888.xyz/iptv2A.php?id=34"
   ]
 }
