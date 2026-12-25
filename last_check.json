@@ -1,18 +1,18 @@
 {
-  "checked_at": "2026-12-24 22:30:14 UTC",
+  "checked_at": "2026-12-25 04:37:16 UTC",
   "mode": "segment",
-  "upstream_channels": 548,
-  "current_channels": 542,
+  "upstream_channels": 542,
+  "current_channels": 548,
   "sampled": 30,
   "upstream_ok": 28,
-  "current_ok": 26,
+  "current_ok": 29,
   "upstream_ratio": 0.933,
-  "current_ratio": 0.867,
-  "unique_ratio": 0.951,
+  "current_ratio": 0.967,
+  "unique_ratio": 0.948,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://zwebl02.cztv.com/live/channel01720Pnew.m3u8?auth_key=1798142729-9ebd9f8a0f494909184264ba2b5ec844-0-d96cd1c169a2aae0365a3fc6e904bbc4",
-    "http://120.76.248.139/live/bfgd/4200000076.m3u8"
+    "http://223.78.65.165:9901/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0",
+    "http://live.zohi.tv/video/s10001-fztv-3/index.m3u8"
   ]
 }
