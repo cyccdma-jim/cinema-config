@@ -1,21 +1,22 @@
 {
-  "checked_at": "2026-12-25 22:29:36 UTC",
+  "checked_at": "2026-12-26 04:34:09 UTC",
   "mode": "segment",
-  "upstream_channels": 537,
-  "current_channels": 543,
+  "upstream_channels": 538,
+  "current_channels": 537,
   "sampled": 30,
-  "upstream_ok": 25,
-  "current_ok": 24,
-  "upstream_ratio": 0.833,
-  "current_ratio": 0.8,
+  "upstream_ok": 24,
+  "current_ok": 25,
+  "upstream_ratio": 0.8,
+  "current_ratio": 0.833,
   "unique_ratio": 0.95,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://bp-resource-dfl.bestv.cn/148/3/video.m3u8",
-    "http://120.76.248.139/live/bfgd/4200000108.m3u8",
-    "http://120.76.248.139/live/bfgd/4200000282.m3u8",
-    "http://120.76.248.139/live/bfgd/4200000071.m3u8",
-    "https://raw.githubusercontent.com/ChiSheng9/iptv/master/TV14.m3u8"
+    "http://120.76.248.139/live/bfgd/4200000473.m3u8",
+    "https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8",
+    "http://l.cztvcloud.com/channels/lantian/SXyuhang3/720p.m3u8",
+    "https://l.cztvcloud.com/channels/lantian/SXlongyou2/720p.m3u8",
+    "http://cdn9.163189.xyz/smt1.1.php?id=pearl_twn",
+    "http://120.76.248.139/live/bfgd/4200000229.m3u8"
   ]
 }
