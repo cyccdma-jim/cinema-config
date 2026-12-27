@@ -1,17 +1,17 @@
 {
-  "checked_at": "2026-12-26 21:24:05 UTC",
+  "checked_at": "2026-12-27 04:15:59 UTC",
   "mode": "segment",
-  "upstream_channels": 527,
-  "current_channels": 538,
+  "upstream_channels": 531,
+  "current_channels": 527,
   "sampled": 30,
   "upstream_ok": 29,
   "current_ok": 28,
   "upstream_ratio": 0.967,
   "current_ratio": 0.933,
-  "unique_ratio": 0.945,
+  "unique_ratio": 0.947,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://e2.woc.iiiya.cn:28888/rtp/239.61.2.11:8060"
+    "http://120.76.248.139/live/bfgd/4200000073.m3u8"
   ]
 }
