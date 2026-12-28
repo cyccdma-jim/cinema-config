@@ -1,20 +1,17 @@
 {
-  "checked_at": "2026-12-28 04:44:46 UTC",
+  "checked_at": "2026-12-28 15:33:11 UTC",
   "mode": "segment",
-  "upstream_channels": 530,
+  "upstream_channels": 532,
   "current_channels": 537,
   "sampled": 30,
-  "upstream_ok": 26,
+  "upstream_ok": 29,
   "current_ok": 30,
-  "upstream_ratio": 0.867,
+  "upstream_ratio": 0.967,
   "current_ratio": 1.0,
-  "unique_ratio": 0.947,
-  "decision": "reject",
-  "reason": "比现有源差 13 个点（现 100% vs 新 87%）",
+  "unique_ratio": 0.949,
+  "decision": "accept",
+  "reason": "全部检查通过",
   "upstream_dead": [
-    "http://223.78.65.165:9901/tsfile/live/0006_1.m3u8?key=txiptv&playlive=1&authid=0",
-    "http://iptv.4666888.xyz/iptv2A.php?id=19",
-    "https://qmmqvzoz.live.sxmty.com/live/hls/f24f8a390c084386a564074c9260100c/be3fdf07606145739ab2c4b80fe0136a.m3u8?zshanxd",
-    "http://120.76.248.139/live/bfgd/4200000153.m3u8"
+    "http://pili-live-hls.ybcxjd.com/jdh-live/2108111201035597.m3u8?zsicd"
   ]
 }
