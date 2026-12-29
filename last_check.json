@@ -1,17 +1,18 @@
 {
-  "checked_at": "2026-12-28 15:33:11 UTC",
+  "checked_at": "2026-12-29 01:29:46 UTC",
   "mode": "segment",
-  "upstream_channels": 532,
-  "current_channels": 537,
+  "upstream_channels": 541,
+  "current_channels": 532,
   "sampled": 30,
-  "upstream_ok": 29,
-  "current_ok": 30,
-  "upstream_ratio": 0.967,
-  "current_ratio": 1.0,
-  "unique_ratio": 0.949,
+  "upstream_ok": 28,
+  "current_ok": 26,
+  "upstream_ratio": 0.933,
+  "current_ratio": 0.867,
+  "unique_ratio": 0.946,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://pili-live-hls.ybcxjd.com/jdh-live/2108111201035597.m3u8?zsicd"
+    "http://120.76.248.139/live/bfgd/4200000482.m3u8",
+    "https://raw.githubusercontent.com/ChiSheng9/iptv/master/TV28.m3u8"
   ]
 }
