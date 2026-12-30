@@ -1,18 +1,21 @@
 {
-  "checked_at": "2026-12-30 04:54:23 UTC",
+  "checked_at": "2026-12-30 13:41:13 UTC",
   "mode": "segment",
-  "upstream_channels": 541,
+  "upstream_channels": 532,
   "current_channels": 541,
   "sampled": 30,
-  "upstream_ok": 28,
-  "current_ok": 29,
-  "upstream_ratio": 0.933,
-  "current_ratio": 0.967,
-  "unique_ratio": 0.945,
+  "upstream_ok": 25,
+  "current_ok": 27,
+  "upstream_ratio": 0.833,
+  "current_ratio": 0.9,
+  "unique_ratio": 0.938,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://zjtv-wshls.homecdn.com/live/2aa16.m3u8",
-    "http://8.138.7.223/tv/shtv.php?id=ly"
+    "https://l.cztvcloud.com/channels/lantian/SXputuo1/720p.m3u8",
+    "http://l.cztvcloud.com/channels/lantian/SXlanxi1/720p.m3u8",
+    "http://hzcm-live.media.hugd.com/613c47f0ab0d4eaa98b21378d0db6ded/0051d31c9dd543a7825eea4e49675b2a.m3u8?auth_key=2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887",
+    "http://8.138.7.223/tv/shtv.php?id=wxty",
+    "https://rt-doc.rttv.com/dvr/rtdru/rtdru1080.m3u8"
   ]
 }
