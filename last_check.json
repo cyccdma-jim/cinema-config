@@ -1,8 +1,8 @@
 {
-  "checked_at": "2026-12-31 13:54:23 UTC",
+  "checked_at": "2026-12-31 23:10:10 UTC",
   "mode": "segment",
-  "upstream_channels": 530,
-  "current_channels": 525,
+  "upstream_channels": 521,
+  "current_channels": 530,
   "sampled": 30,
   "upstream_ok": 29,
   "current_ok": 27,
@@ -12,6 +12,6 @@
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://pili-live-hls.ybcxjd.com/jdh-live/2108111201035597.m3u8?zsicd"
+    "http://120.76.248.139/live/bfgd/4200000071.m3u8"
   ]
 }
