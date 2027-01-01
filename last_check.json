@@ -1,18 +1,21 @@
 {
-  "checked_at": "2027-01-01 05:19:56 UTC",
+  "checked_at": "2027-01-01 14:30:50 UTC",
   "mode": "segment",
-  "upstream_channels": 533,
-  "current_channels": 521,
+  "upstream_channels": 531,
+  "current_channels": 533,
   "sampled": 30,
-  "upstream_ok": 28,
-  "current_ok": 28,
-  "upstream_ratio": 0.933,
-  "current_ratio": 0.933,
-  "unique_ratio": 0.949,
+  "upstream_ok": 25,
+  "current_ok": 27,
+  "upstream_ratio": 0.833,
+  "current_ratio": 0.9,
+  "unique_ratio": 0.947,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://l.cztvcloud.com/channels/lantian/SXjinyun1/720p.m3u8",
-    "http://120.76.248.139/live/bfgd/4200000071.m3u8"
+    "http://120.76.248.139/live/bfgd/4200000122.m3u8",
+    "http://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8?zzhed",
+    "http://play.kankanlive.com/live/1720408089419110.m3u8",
+    "http://120.76.248.139/live/bfgd/4200000153.m3u8",
+    "http://120.76.248.139/live/bfgd/4200000249.m3u8"
   ]
 }
