@@ -1,21 +1,18 @@
 {
-  "checked_at": "2027-01-02 04:50:15 UTC",
+  "checked_at": "2027-01-02 13:00:53 UTC",
   "mode": "segment",
-  "upstream_channels": 538,
-  "current_channels": 534,
+  "upstream_channels": 537,
+  "current_channels": 538,
   "sampled": 30,
-  "upstream_ok": 25,
+  "upstream_ok": 28,
   "current_ok": 27,
-  "upstream_ratio": 0.833,
+  "upstream_ratio": 0.933,
   "current_ratio": 0.9,
-  "unique_ratio": 0.95,
+  "unique_ratio": 0.94,
   "decision": "accept",
   "reason": "全部检查通过",
   "upstream_dead": [
-    "http://vip1.xinketongxun.fun:8082/tsfile/live/1026_1.m3u8",
     "http://e2.woc.iiiya.cn:28888/rtp/239.61.2.11:8060",
-    "http://120.76.248.139/live/bfgd/4200000077.m3u8",
-    "https://raw.githubusercontent.com/ChiSheng9/iptv/master/TV14.m3u8",
-    "http://120.76.248.139/live/bfgd/4200000229.m3u8"
+    "http://pili-live-hls.ybcxjd.com/jdh-live/2108111201035597.m3u8?zsicd"
   ]
 }
